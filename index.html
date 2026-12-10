@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico" sizes="any">
-    <meta name="description" content="Educational lifespan estimate from lifestyle answers. Not medical advice.">
+    <meta name="description" content="Longevity Modeler: educational lifespan estimate from lifestyle answers. Not medical advice.">
       <meta name="keywords" content="longevity calculator, life expectancy calculator, lifespan estimator, health assessment, aging science, preventive health, wellness calculator, longevity research">
     <link rel="canonical" href="https://longevitymodeler.com/">
     <meta name="author" content="Longevity Modeler">
@@ -14,7 +14,7 @@
     <meta property="og:url" content="https://longevitymodeler.com/">
     <meta property="og:title" content="Free Longevity Insights Calculator | Longevity Modeler">
     <meta property="og:description" content="Educational lifespan estimate from lifestyle answers. Not medical advice.">
-    <meta property="og:site_name" content="Longevity Insights Calculator">
+    <meta property="og:site_name" content="Longevity Modeler">
     <meta property="og:image" content="https://longevitymodeler.com/assets/og-image.png">
     <meta property="og:image:alt" content="Free Longevity Insights Calculator | Longevity Modeler">
     <meta property="og:image:type" content="image/png">
@@ -199,24 +199,7 @@
         gtag('js', new Date());
         gtag('config', 'G-8X91LZ3XL4');
       </script>
-  <title>Longevity Insights Calculator</title>
-  <link rel="alternate" hreflang="x-default" href="?lang=en">
-  <link rel="alternate" hreflang="en" href="?lang=en">
-  <link rel="alternate" hreflang="es" href="?lang=es">
-  <link rel="alternate" hreflang="pl" href="?lang=pl">
-  <link rel="alternate" hreflang="de" href="?lang=de">
-  <link rel="alternate" hreflang="fr" href="?lang=fr">
-  <link rel="alternate" hreflang="zh" href="?lang=zh">
-  <link rel="alternate" hreflang="it" href="?lang=it">
-  <link rel="alternate" hreflang="pt" href="?lang=pt">
-  <link rel="alternate" hreflang="ja" href="?lang=ja">
-  <link rel="alternate" hreflang="ko" href="?lang=ko">
-  <link rel="alternate" hreflang="ru" href="?lang=ru">
-  <link rel="alternate" hreflang="ar" href="?lang=ar">
-  <link rel="alternate" hreflang="hi" href="?lang=hi">
-  <link rel="alternate" hreflang="tr" href="?lang=tr">
-  <link rel="alternate" hreflang="nl" href="?lang=nl">
-  <link rel="alternate" hreflang="sv" href="?lang=sv">
+  <title>Longevity Insights Calculator | Longevity Modeler</title>
   <style>
     :root {
       --bg-start: #3d1c5b;
@@ -1124,6 +1107,37 @@
     .road100-play:hover .road100-play-icon,
     .road100-play:focus-visible .road100-play-icon { background: #e62117; }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://longevitymodeler.com/#website",
+        "url": "https://longevitymodeler.com/",
+        "name": "Longevity Modeler",
+        "description": "Educational lifespan estimate from lifestyle answers. Not medical advice.",
+        "publisher": { "@id": "https://longevitymodeler.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://longevitymodeler.com/#organization",
+        "name": "Longevity Modeler",
+        "url": "https://longevitymodeler.com/"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://longevitymodeler.com/#app",
+        "name": "Longevity Insights Calculator",
+        "url": "https://longevitymodeler.com/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any (web browser)",
+        "isPartOf": { "@id": "https://longevitymodeler.com/#website" },
+        "publisher": { "@id": "https://longevitymodeler.com/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="container">
@@ -2214,7 +2228,7 @@
 
     const translations = {
       en: {
-        metaDescription: 'Educational lifespan estimate from lifestyle answers. Not medical advice.',
+        metaDescription: 'Longevity Modeler: educational lifespan estimate from lifestyle answers. Not medical advice.',
         languageLabel: 'Language',
         pageTitle: 'Longevity Insights Calculator',
         languagePickerLabel: "Language selector",
@@ -6865,7 +6879,7 @@
       const values = {
         'meta[property="og:title"]': title,
         'meta[property="og:description"]': t.metaDescription,
-        'meta[property="og:site_name"]': t.pageTitle,
+        'meta[property="og:site_name"]': 'Longevity Modeler',
         'meta[property="og:image:alt"]': title,
         'meta[name="twitter:title"]': title,
         'meta[name="twitter:description"]': t.metaDescription,
@@ -6882,7 +6896,7 @@
     function updateStaticText(lang) {
       const t = translations[lang];
       document.getElementById('pageTitle').textContent = t.pageTitle;
-      document.title = t.pageTitle;
+      document.title = `${t.pageTitle} | Longevity Modeler`;
       setMetaDescription(t.metaDescription);
       document.getElementById('pageSubtitle').textContent = t.pageSubtitle;
       document.getElementById('topNote').innerHTML = t.topNote;
