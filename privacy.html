@@ -186,13 +186,16 @@
         .last-updated { text-align: center; font-style: italic; margin-bottom: 30px; opacity: 0.8; }
         .highlight { background: rgba(94, 232, 191, 0.15); border-left: 4px solid #5ee8bf; padding: 20px; margin: 20px 0; border-radius: 10px; }
         a { color: #5ee8bf; }
-        .back-button { display: inline-block; margin: 30px 0; padding: 12px 30px; background: #5ee8bf; color: #1a73e8; text-decoration: none; border-radius: 25px; font-weight: 600; }
+        .back-button { display: inline-block; margin: 30px 0; padding: 12px 30px; background: #5ee8bf; color: #0b2a52; text-decoration: none; border-radius: 25px; font-weight: 600; }
         .footer-links { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.2); text-align: center; }
-        .footer-links a { color: #5ee8bf; text-decoration: none; margin: 0 15px; }
+        .footer-links a { color: #5ee8bf; text-decoration: none; display: inline-block; padding: 14px 8px; margin: 0 7px; }
+        .footer-links p a { display: inline; padding: 0; margin: 0; }
+        .cookie-settings-link { background: none; border: 0; color: #5ee8bf; font: inherit; cursor: pointer; display: inline-block; padding: 14px 8px; margin: 0 7px; }
+        .cookie-settings-link:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>Privacy Policy</h1>
         <p class="last-updated">Effective Date: November 25, 2025 | Last Updated: November 25, 2025</p>
 
@@ -248,6 +251,7 @@
                 <li>Prevent showing you the same ad repeatedly</li>
             </ul>
             <p><strong>Third-Party Ad Vendors:</strong> Google and other third-party vendors use cookies to serve ads based on your prior visits to our website. These vendors may collect information about your online activities across different websites.</p>
+            <p><strong>Adsterra:</strong> Our home page may also show a native banner advertisement served by Adsterra, a third-party ad network. Like Google AdSense, it is only loaded after you accept advertising cookies. Please see Adsterra's own privacy policy for how it handles data.</p>
         </div>
 
         <h3>3.2 Google Analytics</h3>
@@ -376,8 +380,9 @@
             <a href="/terms.html">Terms of Service</a>
             <a href="#your-privacy-choices">Your Privacy Choices</a>
             <a href="#your-privacy-choices">Do Not Sell or Share My Personal Information</a>
+            <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Cookie settings</button>
             <p style="margin: 16px 0 0; font-size: 14px; color: #d6dbf5;">Sister site: <a href="https://thewealthmodeler.com">Wealth Modeler</a> — free finance calculators.</p>
         </div>
-    </div>
+    </main>
 </body>
 </html>
