@@ -28,7 +28,8 @@
     <meta name="twitter:description" content="Educational lifespan estimate from lifestyle answers. Not medical advice.">
     <meta name="twitter:image" content="https://longevitymodeler.com/assets/og-image.png">
     <meta name="twitter:image:alt" content="Free Longevity Insights Calculator | Longevity Modeler">
-    <link rel="stylesheet" href="vendor/vanilla-cookieconsent/cookieconsent.css">
+    <link rel="stylesheet" href="vendor/vanilla-cookieconsent/cookieconsent.css" media="print" onload="this.media='all';this.onload=null">
+    <noscript><link rel="stylesheet" href="vendor/vanilla-cookieconsent/cookieconsent.css"></noscript>
     <script defer src="vendor/vanilla-cookieconsent/cookieconsent.umd.js"></script>
     <style>
         :root {
@@ -998,6 +999,38 @@
         }
     }
 
+    /* Footer links: AA contrast (#4d5fd6 on white = 5.35:1) and >= 44px tap targets.
+       Inline styles on the links set the old colour and margins, hence !important. */
+    .site-footer > a,
+    .site-footer .site-footer-cookie {
+        color: #4d5fd6 !important;
+        display: inline-block;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 12px 8px;
+        margin: 0 4px !important;
+        line-height: 20px;
+        box-sizing: border-box;
+    }
+    .site-footer p a { color: #4d5fd6 !important; display: inline-block; padding: 12px 4px; margin: -12px 0; }
+    .site-footer .site-footer-cookie {
+        background: none;
+        border: 0;
+        font: inherit;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+    .site-footer .site-footer-cookie:focus-visible,
+    .site-footer a:focus-visible { outline: 2px solid #4d5fd6; outline-offset: 2px; }
+    @media (max-width: 640px) {
+        .site-footer > a,
+        .site-footer .site-footer-cookie { font-size: 12.5px !important; padding: 12px 6px; margin: 0 2px !important; }
+    }
+    /* Road to 100 facade: no YouTube request until the visitor clicks play. */
+    .road100-facade { background: linear-gradient(135deg, #1b2440, #0b1020); }
+
     /* Arabic (dir=rtl): mirror the few physical left/right rules. */
     html[dir="rtl"] .language-select { right: auto; left: 12px; }
     html[dir="rtl"] .disclaimer-block ul { padding-left: 0; padding-right: 18px; }
@@ -1126,7 +1159,7 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <div class="language-select">
       <span id="languageLabel">Language</span>
       <select id="languagePicker" aria-label="Language selector">
@@ -1622,7 +1655,7 @@
     </section>
     <!-- Road to 100 video config (edit road100.js) + click-to-load embeds. Loaded here, before
          the content below, so showing the section never shifts already-painted content. -->
-    <script src="road100.js"></script>
+    <script src="road100.js" defer></script>
 
     <div class="disclaimer-section" id="disclaimer">
       <h2 id="disclaimerHeader">⚠️ Important Disclaimers</h2>
@@ -1654,9 +1687,9 @@
         </div>
       </div>
     </div>
-  </div>
+  </main>
     <!-- Load product database for affiliate recommendations -->
-    <script src="products.js"></script>
+    <script src="products.js" defer></script>
     <script src="plan.js" defer></script>
 
   <script>
@@ -7700,15 +7733,16 @@
     </script>
   
     <!-- Footer Navigation -->
-    <div class="site-footer">
-        <a href="/" style="margin: 0 15px; color: #667eea; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.home">Home</a>
-              <a href="/biological-age-calculator.html" style="margin: 0 15px; color: #667eea; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.calculator">Biological Age Calculator</a>
-        <a href="/about.html" style="margin: 0 15px; color: #667eea; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.about">About Us</a>
-        <a href="/contact.html" style="margin: 0 15px; color: #667eea; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.contact">Contact Us</a>
-        <a href="/privacy.html" style="margin: 0 15px; color: #667eea; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.privacy">Privacy Policy</a>
-        <a href="/terms.html" style="margin: 0 15px; color: #667eea; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.terms">Terms of Service</a>
-        <p style="margin: 8px 0 0; font-size: 13px; color: #4a5568;"><span data-i18n="footer.sisterSite">Sister site:</span> <a href="https://thewealthmodeler.com" style="color: #667eea; text-decoration: none; font-weight: 500;">Wealth Modeler</a> <span data-i18n="footer.sisterTagline">— free finance calculators.</span></p>
-    </div>
+    <footer class="site-footer">
+        <a href="/" style="margin: 0 15px; color: #4d5fd6; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.home">Home</a>
+              <a href="/biological-age-calculator.html" style="margin: 0 15px; color: #4d5fd6; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.calculator">Biological Age Calculator</a>
+        <a href="/about.html" style="margin: 0 15px; color: #4d5fd6; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.about">About Us</a>
+        <a href="/contact.html" style="margin: 0 15px; color: #4d5fd6; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.contact">Contact Us</a>
+        <a href="/privacy.html" style="margin: 0 15px; color: #4d5fd6; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="/terms.html" style="margin: 0 15px; color: #4d5fd6; text-decoration: none; font-weight: 500; font-size: 14px;" data-i18n="footer.terms">Terms of Service</a>
+        <button type="button" class="site-footer-cookie" data-cc="show-preferencesModal">Cookie settings</button>
+        <p style="margin: 8px 0 0; font-size: 13px; color: #4a5568;"><span data-i18n="footer.sisterSite">Sister site:</span> <a href="https://thewealthmodeler.com" style="color: #4d5fd6; text-decoration: none; font-weight: 500;">Wealth Modeler</a> <span data-i18n="footer.sisterTagline">— free finance calculators.</span></p>
+    </footer>
     <script>
       // Keep page bottom padding and scroll padding equal to the real footer height
       // (it changes with screen width, language and font size).

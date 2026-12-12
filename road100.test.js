@@ -132,7 +132,7 @@ test('with one real ID: thumbnail only until click, then a nocookie iframe with 
   assert(els.road100Videos.children.length === 1, 'expected 1 video');
   const all = els.road100Videos.all();
   assert(!all.some((e) => e.tagName === 'IFRAME'), 'iframe before click');
-  const btn = all.find((e) => e.className === 'road100-play');
+  const btn = all.find((e) => e.className.split(' ').includes('road100-play'));
   btn.click();
   const iframe = els.road100Videos.all().find((e) => e.tagName === 'IFRAME');
   assert(iframe, 'no iframe after click');
@@ -162,7 +162,7 @@ test('16 languages have road100 strings; no "add X years" wording in strings or 
 test('static HTML: section hidden by default, script loaded, no YouTube iframe on any page', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert(/<section class="road100-section" id="road100Section" hidden>/.test(html), 'section not hidden by default');
-  assert(html.includes('<script src="road100.js"></script>'), 'road100.js not loaded');
+  assert(html.includes('<script src="road100.js" defer></script>'), 'road100.js not loaded');
   const pages = fs.readdirSync(__dirname).filter((f) => f.endsWith('.html')).concat(fs.readdirSync(path.join(__dirname, 'blog')).filter((f) => f.endsWith('.html')).map((f) => `blog/${f}`));
   pages.forEach((p) => assert(!/<iframe[^>]+youtube/i.test(fs.readFileSync(path.join(__dirname, p), 'utf8')), `${p} has a YouTube iframe`));
 });
