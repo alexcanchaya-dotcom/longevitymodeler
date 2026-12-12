@@ -41,8 +41,9 @@ window.ROAD100_VIDEOS = [
     }
   }
 
-  // Click-to-load: only a lazy thumbnail until the visitor clicks. No YouTube script,
-  // no iframe and no cookies before the click; the 16:9 box is reserved by CSS.
+  // Click-to-load facade: a local placeholder (no image) until the visitor clicks.
+  // Nothing is requested from YouTube (not even the i.ytimg.com thumbnail) before the
+  // click; then the nocookie iframe loads. The 16:9 box is reserved by CSS.
   function buildVideo(video, playLabel) {
     var id = String(video.videoId).trim();
     var figure = document.createElement('figure');
@@ -53,22 +54,14 @@ window.ROAD100_VIDEOS = [
 
     var button = document.createElement('button');
     button.type = 'button';
-    button.className = 'road100-play';
     button.setAttribute('aria-label', playLabel + ': ' + video.title);
 
-    var img = document.createElement('img');
-    img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-    img.alt = '';
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.width = 480;
-    img.height = 360;
+    button.className = 'road100-play road100-facade';
 
     var icon = document.createElement('span');
     icon.className = 'road100-play-icon';
     icon.setAttribute('aria-hidden', 'true');
 
-    button.appendChild(img);
     button.appendChild(icon);
     button.addEventListener('click', function () {
       var iframe = document.createElement('iframe');
