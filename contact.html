@@ -237,7 +237,7 @@
             margin: 30px 0;
             padding: 12px 30px;
             background: #5ee8bf;
-            color: #1a73e8;
+            color: #0b2a52;
             text-decoration: none;
             border-radius: 25px;
             font-weight: 600;
@@ -256,9 +256,10 @@
         .footer-links a {
             color: #5ee8bf;
             text-decoration: none;
-            margin: 0 15px;
+            display: inline-block; padding: 14px 8px; margin: 0 7px;
             transition: opacity 0.2s;
         }
+        .footer-links p a { display: inline; padding: 0; margin: 0; }
         .footer-links a:hover {
             opacity: 0.7;
         }
@@ -269,10 +270,12 @@
             margin: 30px 0;
             border-radius: 10px;
         }
+        .cookie-settings-link { background: none; border: 0; color: #5ee8bf; font: inherit; cursor: pointer; display: inline-block; padding: 14px 8px; margin: 0 7px; }
+        .cookie-settings-link:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>Contact Us</h1>
         <p class="subtitle">We'd love to hear from you! Whether you have questions, feedback, or suggestions, we're here to help.</p>
 
@@ -316,8 +319,9 @@
             <a href="/about.html">About Us</a>
             <a href="/privacy.html">Privacy Policy</a>
             <a href="/terms.html">Terms of Service</a>
+            <button type="button" class="cookie-settings-link" data-cc="show-preferencesModal">Cookie settings</button>
             <p style="margin: 16px 0 0; font-size: 14px; color: #d6dbf5;">Sister site: <a href="https://thewealthmodeler.com">Wealth Modeler</a> — free finance calculators.</p>
         </div>
-    </div>
+    </main>
 </body>
 </html>
